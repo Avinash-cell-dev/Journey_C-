@@ -1,6 +1,3 @@
-// Online C++ compiler (editor)
-// Write and run C++ online using this editor.
-
 #include <iostream>
 using namespace std;
 int main() {
@@ -22,14 +19,22 @@ int main() {
             case 2:
                 cout<<"Enter amount: ";
                 cin>>amount;
-                balance = balance + amount;
-                cout<<"New Balance: "<<balance<<endl;
+                if(amount<=0){
+                    cout<<"Invalid Input (amount cannot be negative!)"<<endl;
+                }else{
+                    balance = balance + amount;
+                    cout<<"New Balance: "<<balance<<endl;
+                }
                 continue;
             case 3:
                 cout<<"Enter amount to withdraw: ";
                 cin>>amount;
-                balance = balance - amount;
-                cout<<"New Balance: "<<balance<<endl;
+                if(amount>balance || amount<=0){
+                    cout<<"Insufficient Balance/Invalid Input (amount cannot be negative!)"<<endl;
+                }else{
+                    balance = balance - amount;
+                    cout<<"New Balance: "<<balance<<endl;
+                }
                 continue;
             case 4:
                 cout<<"Thank You!"<<endl;
